@@ -1,0 +1,91 @@
+<div>
+  <h2 style="margin-top: 0;">Admin Dashboard</h2>
+  
+  <!-- Tabs -->
+  <div style="display: flex; gap: 10px; margin: 20px 0; border-bottom: 1px solid #ecf0f1;">
+    <button (click)="activeTab = 'employees'"
+      [style.background-color]="activeTab === 'employees' ? '#3498db' : '#95a5a6'"
+      style="color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px 4px 0 0;">
+      Manage Employees
+    </button>
+    <button (click)="activeTab = 'reviews'"
+      [style.background-color]="activeTab === 'reviews' ? '#3498db' : '#95a5a6'"
+      style="color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px 4px 0 0;">
+      Manage Reviews
+    </button>
+    <button (click)="activeTab = 'assignments'"
+      [style.background-color]="activeTab === 'assignments' ? '#3498db' : '#95a5a6'"
+      style="color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px 4px 0 0;">
+      Assign Reviewers
+    </button>
+  </div>
+
+  <!-- Message Display -->
+  <div *ngIf="message" [ngClass]="messageType === 'success' ? 'success-message' : 'error-message'">
+    {{ message }}
+  </div>
+
+  <!-- Employees Tab -->
+  <div *ngIf="activeTab === 'employees'">
+    <h3>Add New Employee</h3>
+    <form (ngSubmit)="addEmployee()" style="display: flex; flex-direction: column; gap: 10px; max-width: 500px;">
+      <input [(ngModel)]="newEmployee.name" name="name" placeholder="Full Name" required>
+      <input [(ngModel)]="newEmployee.email" name="email" placeholder="Email" type="email" required>
+      <input [(ngModel)]="newEmployee.department" name="department" placeholder="Department" required>
+      <button type="submit" style="background-color: #27ae60; color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer;">
+        Add Employee
+      </button>
+    </form>
+
+    <h3>Employee List</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of employees">
+          <td>{{ emp.id }}</td>
+          <td *ngIf="editingEmployeeId !== emp.id">{{ emp.name }}</td>
+          <td *ngIf="editingEmployeeId === emp.id">
+            <input [(ngModel)]="emp.name" style="margin: 0;">
+          </td>
+          <td *ngIf="editingEmployeeId !== emp.id">{{ emp.email }}</td>
+          <td *ngIf="editingEmployeeId === emp.id">
+            <input [(ngModel)]="emp.email" style="margin: 0;">
+          </td>
+          <td *ngIf="editingEmployeeId !== emp.id">{{ emp.department }}</td>
+          <td *ngIf="editingEmployeeId === emp.id">
+            <input [(ngModel)]="emp.department" style="margin: 0;">
+          </td>
+          <td>
+            <button *ngIf="editingEmployeeId !== emp.id" (click)="editEmployee(emp.id)" style="background-color: #f39c12; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; margin-right: 5px;">
+              Edit
+            </button>
+            <button *ngIf="editingEmployeeId === emp.id" (click)="updateEmployee(emp.id)" style="background-color: #27ae60; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; margin-right: 5px;">
+              Save
+            </button>
+            <button (click)="deleteEmployee(emp.id)" style="background-color: #e74c3c; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer;">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Reviews Tab -->
+  <div *ngIf="activeTab === 'reviews'">
+    <app-admin-reviews></app-admin-reviews>
+  </div>
+
+  <!-- Assignments Tab -->
+  <div *ngIf="activeTab === 'assignments'">
+    <app-admin-assignments></app-admin-assignments>
+  </div>
+</div>

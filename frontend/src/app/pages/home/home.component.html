@@ -1,0 +1,91 @@
+<div class="home-container">
+  <header class="header">
+    <div class="header-content">
+      <h1>{{ appTitle }}</h1>
+      <p class="version">v{{ appVersion }}</p>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+      <h2>Welcome to the Performance Review System</h2>
+      <p>This application helps manage employee performance reviews and feedback.</p>
+      <p>Select your role below to get started.</p>
+    </section>
+
+    <!-- Role Selection -->
+    <section class="role-section">
+      <div class="role-card admin-card">
+        <div class="role-icon">🔐</div>
+        <h3>Administrator</h3>
+        <p>Manage employees and create performance reviews.</p>
+        <div class="features-list">
+          <ul>
+            <li *ngFor="let feature of getFeaturesByRole('admin')">
+              {{ feature.icon }} {{ feature.title }}
+            </li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" (click)="navigateTo('admin')">
+          Go to Admin Panel
+        </button>
+      </div>
+
+      <div class="role-card employee-card">
+        <div class="role-icon">👤</div>
+        <h3>Employee</h3>
+        <p>View assigned reviews and submit feedback.</p>
+        <div class="features-list">
+          <ul>
+            <li *ngFor="let feature of getFeaturesByRole('employee')">
+              {{ feature.icon }} {{ feature.title }}
+            </li>
+          </ul>
+        </div>
+        <button class="btn btn-success" (click)="navigateTo('employee')">
+          Go to Employee Panel
+        </button>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="features-section">
+      <h2>Key Features</h2>
+      <div class="features-grid">
+        <div class="feature-card" *ngFor="let feature of features">
+          <div class="feature-icon">{{ feature.icon }}</div>
+          <h4>{{ feature.title }}</h4>
+          <p>{{ feature.description }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentation Links -->
+    <section class="docs-section">
+      <h2>Documentation</h2>
+      <div class="docs-grid">
+        <a href="#" class="doc-link">
+          <span class="doc-icon">📖</span>
+          <span>Frontend Guide</span>
+        </a>
+        <a href="#" class="doc-link">
+          <span class="doc-icon">🗄️</span>
+          <span>Backend Guide</span>
+        </a>
+        <a href="#" class="doc-link">
+          <span class="doc-icon">🏗️</span>
+          <span>Architecture</span>
+        </a>
+        <a href="#" class="doc-link">
+          <span class="doc-icon">🔧</span>
+          <span>Setup Guide</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2024 Performance Review System. All rights reserved.</p>
+  </footer>
+</div>

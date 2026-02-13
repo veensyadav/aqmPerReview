@@ -1,0 +1,51 @@
+<div>
+  <div *ngIf="currentEmployee">
+    <h2>Employee Portal - {{ currentEmployee.name }}</h2>
+    <p style="color: #666;">Email: {{ currentEmployee.email }} | Department: {{ currentEmployee.department }}</p>
+  </div>
+
+  <div *ngIf="message" [ngClass]="messageType === 'success' ? 'success-message' : 'error-message'">
+    {{ message }}
+  </div>
+
+  <h3>Feedback Requests ({{ pendingFeedback.length }})</h3>
+
+  <div *ngIf="pendingFeedback.length === 0" style="background-color: #d4edda; color: #155724; padding: 15px; border-radius: 4px;">
+    <p>No pending feedback requests at this time.</p>
+  </div>
+
+  <div *ngFor="let feedback of pendingFeedback; let i = index" 
+    style="background-color: white; border-left: 4px solid; padding: 20px; margin: 15px 0; border-radius: 4px; cursor: pointer;"
+    [style.border-left-color]="feedback.feedbackSubmitted ? '#27ae60' : '#f39c12'"
+    (click)="selectFeedback(i)">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h4 style="margin: 0; color: #2c3e50;">{{ feedback.reviewTitle }}</h4>
+        <p style="margin: 5px 0; color: #666;">
+          <strong>Review for:</strong> {{ feedback.reviewedEmployeeName }}
+        </p>
+        <p style="margin: 5px 0; color: #666;">
+          <strong>Due:</strong> {{ feedback.dueDate }}
+        </p>
+        <span style="display: inline-block; padding: 5px 10px; border-radius: 4px; font-size: 12px; font-weight: bold;"
+          [ngClass]="feedback.feedbackSubmitted ? 'success-message' : 'error-message'">
+          {{ feedback.feedbackSubmitted ? '✓ Submitted' : 'Pending Submission' }}
+        </span>
+      </div>
+      <div style="font-size: 24px; color: #bdc3c7;">{{ selectedFeedbackIndex === i ? '▼' : '▶' }}</div>
+    </div>
+
+    <!-- Feedback Details (expandable) -->
+    <div *ngIf="selectedFeedbackIndex === i" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ecf0f1;">
+      <app-employee-feedback-form
+        [reviewId]="feedback.reviewId"
+        [reviewedEmployeeId]="feedback.reviewedEmployeeId"
+        [reviewedEmployeeName]="feedback.reviewedEmployeeName"
+        [currentEmployeeId]="employeeId"
+        [existingFeedback]="feedback.feedback"
+        (feedbackSubmitted)="loadPendingFeedback()">
+      </app-employee-feedback-form>
+    </div>
+  </div>
+</div>

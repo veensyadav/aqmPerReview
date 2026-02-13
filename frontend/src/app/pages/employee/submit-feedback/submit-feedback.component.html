@@ -1,0 +1,102 @@
+<div class="container mt-4">
+  <h2>Submit Feedback</h2>
+
+  <!-- Loading Spinner -->
+  <app-loading-spinner [isLoading]="(loading$ | async) || false" message="Loading pending feedback...">
+  </app-loading-spinner>
+
+  <!-- Pending Feedback List -->
+  <div class="pending-feedback-list" *ngIf="pendingFeedback.length > 0 && !(loading$ | async)">
+    <div *ngFor="let feedback of pendingFeedback" class="feedback-card" [ngClass]="getStatusClass(feedback)">
+      <div class="feedback-header">
+        <div>
+          <h5>{{ feedback.reviewTitle }}</h5>
+          <p class="employee-name">Employee: <strong>{{ feedback.reviewedEmployeeName }}</strong></p>
+        </div>
+        <div class="status-badge">
+          <span *ngIf="feedback.feedbackSubmitted" class="badge badge-success">✓ Submitted</span>
+          <span *ngIf="!feedback.feedbackSubmitted" class="badge badge-warning">Pending</span>
+        </div>
+      </div>
+
+      <div class="feedback-details">
+        <p><strong>Due Date:</strong> {{ feedback.dueDate }}</p>
+        <p class="days-left">
+          <strong>Days Left:</strong> 
+          <span [ngClass]="getDaysUntilDue(feedback.dueDate) <= 3 ? 'text-danger' : ''">
+            {{ getDaysUntilDue(feedback.dueDate) }} days
+          </span>
+        </p>
+      </div>
+
+      <div class="feedback-actions">
+        <button
+          class="btn btn-primary"
+          (click)="selectFeedback(feedback)"
+          [disabled]="selectedReviewId === feedback.reviewId"
+        >
+          {{ feedback.feedbackSubmitted ? 'Edit' : 'Submit' }} Feedback
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Form -->
+  <div class="card mt-4" *ngIf="selectedReviewId">
+    <div class="card-body">
+      <div class="card-header">
+        <h5 class="card-title">{{ formData.rating > 0 ? 'Update' : 'Submit' }} Feedback</h5>
+        <button class="btn-close" (click)="closeFeedbackForm()"></button>
+      </div>
+
+      <form (ngSubmit)="submitFeedback()">
+        <div class="form-group mb-3">
+          <label>Rating *</label>
+          <div class="rating-input">
+            <div *ngFor="let star of [1, 2, 3, 4, 5]" class="star-wrapper">
+              <input
+                type="radio"
+                [id]="'rating-' + star"
+                [value]="star"
+                [(ngModel)]="formData.rating"
+                name="rating"
+                class="star-input"
+              />
+              <label [for]="'rating-' + star" class="star-label">★</label>
+            </div>
+          </div>
+          <p class="rating-value" *ngIf="formData.rating > 0">
+            {{ formData.rating }} out of 5 stars
+          </p>
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="content">Feedback Content *</label>
+          <textarea
+            class="form-control"
+            id="content"
+            [(ngModel)]="formData.content"
+            name="content"
+            rows="5"
+            placeholder="Provide detailed feedback here..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn btn-success" [disabled]="submittingFeedback">
+            {{ submittingFeedback ? 'Submitting...' : 'Submit Feedback' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="closeFeedbackForm()">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="alert alert-info mt-4" *ngIf="pendingFeedback.length === 0 && !(loading$ | async)">
+    No pending feedback assignments at this time. Check back later!
+  </div>
+</div>

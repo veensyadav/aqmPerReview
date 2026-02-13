@@ -1,0 +1,70 @@
+<div>
+  <h3>Performance Reviews</h3>
+
+  <div *ngIf="message" [ngClass]="messageType === 'success' ? 'success-message' : 'error-message'">
+    {{ message }}
+  </div>
+
+  <button (click)="showForm = !showForm" style="background-color: #3498db; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; margin: 10px 0;">
+    {{ showForm ? 'Cancel' : 'Create New Review' }}
+  </button>
+
+  <form *ngIf="showForm" (ngSubmit)="addReview()" style="display: flex; flex-direction: column; gap: 10px; max-width: 500px; margin: 20px 0;">
+    <select [(ngModel)]="newReview.employeeId" name="employeeId" required>
+      <option value="">Select Employee</option>
+      <option *ngFor="let emp of employees" [value]="emp.id">{{ emp.name }}</option>
+    </select>
+    <input [(ngModel)]="newReview.title" name="title" placeholder="Review Title" required>
+    <input [(ngModel)]="newReview.dueDate" name="dueDate" type="date" required>
+    <button type="submit" style="background-color: #27ae60; color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer;">
+      Create Review
+    </button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Employee</th>
+        <th>Title</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let review of reviews">
+        <td>{{ review.id }}</td>
+        <td>{{ review.employeeName }}</td>
+        <td *ngIf="editingReviewId !== review.id">{{ review.title }}</td>
+        <td *ngIf="editingReviewId === review.id">
+          <input [(ngModel)]="review.title" style="margin: 0;">
+        </td>
+        <td *ngIf="editingReviewId !== review.id">{{ review.dueDate }}</td>
+        <td *ngIf="editingReviewId === review.id">
+          <input [(ngModel)]="review.dueDate" type="date" style="margin: 0;">
+        </td>
+        <td>
+          <select *ngIf="editingReviewId !== review.id" [(ngModel)]="review.status" [disabled]="true" style="margin: 0;">
+            <option [value]="review.status">{{ review.status }}</option>
+          </select>
+          <select *ngIf="editingReviewId === review.id" [(ngModel)]="review.status" style="margin: 0;">
+            <option value="active">Active</option>
+            <option value="completed">Completed</option>
+          </select>
+        </td>
+        <td>
+          <button *ngIf="editingReviewId !== review.id" (click)="editReview(review.id)" style="background-color: #f39c12; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; margin-right: 5px;">
+            Edit
+          </button>
+          <button *ngIf="editingReviewId === review.id" (click)="updateReview(review.id)" style="background-color: #27ae60; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; margin-right: 5px;">
+            Save
+          </button>
+          <button (click)="editReview(review.id)" *ngIf="editingReviewId === review.id" style="background-color: #95a5a6; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer;">
+            Cancel
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

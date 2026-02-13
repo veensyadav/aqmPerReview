@@ -1,0 +1,58 @@
+<div>
+  <h3>Assign Reviewers to Reviews</h3>
+
+  <div *ngIf="message" [ngClass]="messageType === 'success' ? 'success-message' : 'error-message'">
+    {{ message }}
+  </div>
+
+  <form (ngSubmit)="assignReviewer()" style="display: flex; flex-direction: column; gap: 10px; max-width: 500px; margin: 20px 0;">
+    <label>
+      <strong>Select Performance Review:</strong>
+      <select [(ngModel)]="selectedReviewId" name="reviewId" required>
+        <option value="">-- Choose a review --</option>
+        <option *ngFor="let review of reviews" [value]="review.id">
+          {{ review.title }} ({{ review.employeeName }})
+        </option>
+      </select>
+    </label>
+
+    <label>
+      <strong>Select Reviewer Employee:</strong>
+      <select [(ngModel)]="selectedReviewerEmployeeId" name="reviewerEmployeeId" required>
+        <option value="">-- Choose an employee --</option>
+        <option *ngFor="let emp of employees" [value]="emp.id">
+          {{ emp.name }} ({{ emp.department }})
+        </option>
+      </select>
+    </label>
+
+    <button type="submit" style="background-color: #27ae60; color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer;">
+      Assign Reviewer
+    </button>
+  </form>
+
+  <!-- Display selected review's current assignments -->
+  <div *ngIf="selectedReviewId">
+    <h4>Current Reviewers for: {{ getSelectedReview()?.title }}</h4>
+    <table *ngIf="getSelectedReview()?.assignments && getSelectedReview()!.assignments!.length > 0">
+      <thead>
+        <tr>
+          <th>Reviewer Name</th>
+          <th>Feedback Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let assignment of getSelectedReview()?.assignments">
+          <td>{{ assignment.reviewerName }}</td>
+          <td>
+            <span *ngIf="assignment.feedback" style="color: #27ae60; font-weight: bold;">✓ Submitted</span>
+            <span *ngIf="!assignment.feedback" style="color: #e74c3c;">Pending</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="!getSelectedReview()?.assignments || getSelectedReview()!.assignments!.length === 0">
+      No reviewers assigned yet.
+    </p>
+  </div>
+</div>

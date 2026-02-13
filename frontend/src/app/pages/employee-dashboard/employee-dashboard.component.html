@@ -1,0 +1,42 @@
+<div class="employee-dashboard">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-left">
+      <button class="menu-toggle" (click)="toggleMenu()" *ngIf="menuOpen === false">
+        ☰
+      </button>
+      <button class="menu-toggle" (click)="toggleMenu()" *ngIf="menuOpen === true">
+        ✕
+      </button>
+      <h1>Employee Dashboard</h1>
+    </div>
+    <button class="home-btn" (click)="goHome()">🏠 Home</button>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <div class="dashboard-container">
+    <aside class="sidebar" [ngClass]="{'open': menuOpen}">
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <h3>Menu</h3>
+          <ul>
+            <li *ngFor="let item of navigationItems">
+              <button 
+                class="nav-item"
+                [class.active]="activeTab === item.route"
+                (click)="navigateTo(item.route)">
+                <span class="nav-icon">{{ item.icon }}</span>
+                <span class="nav-label">{{ item.label }}</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
